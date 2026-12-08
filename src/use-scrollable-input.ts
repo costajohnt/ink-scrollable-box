@@ -5,8 +5,8 @@ import type {UseScrollableResult} from './types.js';
 export type UseScrollableInputOptions = {
 	scroll: UseScrollableResult;
 	focusable?: boolean;
-	autoFocus?: boolean;
-	id?: string;
+	autoFocus?: boolean | undefined;
+	id?: string | undefined;
 	enableVimBindings?: boolean;
 };
 
@@ -17,7 +17,7 @@ export function useScrollableInput({
 	id,
 	enableVimBindings = true,
 }: UseScrollableInputOptions) {
-	const {isFocused} = useFocus({isActive: focusable, autoFocus, id});
+	const {isFocused} = useFocus({isActive: focusable, autoFocus, ...(id !== undefined && {id})});
 
 	// Use ref to avoid stale closures — scroll object changes every render
 	const scrollRef = useRef(scroll);

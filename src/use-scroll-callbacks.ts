@@ -4,14 +4,14 @@ import type {ScrollState} from './types.js';
 type UseScrollCallbacksOptions = {
 	scroll: ScrollState;
 	isFocused: boolean;
-	onScroll?: (state: ScrollState) => void;
-	onFocus?: () => void;
-	onBlur?: () => void;
-	onContentHeightChange?: (height: number, previousHeight: number) => void;
-	onViewportSizeChange?: (height: number, previousHeight: number) => void;
-	onReachEnd?: () => void;
-	onReachStart?: () => void;
-	reachThreshold?: number;
+	onScroll?: ((state: ScrollState) => void) | undefined;
+	onFocus?: (() => void) | undefined;
+	onBlur?: (() => void) | undefined;
+	onContentHeightChange?: ((height: number, previousHeight: number) => void) | undefined;
+	onViewportSizeChange?: ((height: number, previousHeight: number) => void) | undefined;
+	onReachEnd?: (() => void) | undefined;
+	onReachStart?: (() => void) | undefined;
+	reachThreshold?: number | undefined;
 };
 
 export function useScrollCallbacks({
@@ -24,7 +24,7 @@ export function useScrollCallbacks({
 	onViewportSizeChange,
 	onReachEnd,
 	onReachStart,
-	reachThreshold,
+	reachThreshold: threshold = 5,
 }: UseScrollCallbacksOptions) {
 	const onFocusRef = useRef(onFocus);
 	useEffect(() => {
@@ -122,7 +122,6 @@ export function useScrollCallbacks({
 		onReachStartRef.current = onReachStart;
 	}, [onReachStart]);
 
-	const threshold = reachThreshold ?? 5;
 	const maxOffset = Math.max(0, scroll.contentHeight - scroll.viewportHeight);
 
 	// Edge-latched: fire only on the transition INTO the threshold zone and

@@ -283,7 +283,7 @@ describe('Scrollbar', () => {
 	});
 
 	it('scrollbarStyle prop works on ScrollableBox', () => {
-		const lines = Array.from({length: 20}, (_, i) => `Line ${i}`);
+		const lines = Array.from({length: 20}, (_, index) => `Line ${index}`);
 		const {lastFrame, unmount} = render(
 			<ScrollableBox height={5} scrollbarStyle="dots" lines={lines} />,
 		);

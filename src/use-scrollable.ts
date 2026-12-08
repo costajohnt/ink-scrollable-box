@@ -131,27 +131,27 @@ export function useScrollable({
 	);
 
 	// Helper: update offset with a function of current offset
-	const updateOffsetFn = useCallback(
-		(fn: (current: number) => number) => {
+	const updateOffsetFunction = useCallback(
+		(function_: (current: number) => number) => {
 			if (isControlled) {
 				// Compute outside any state updater: onOffsetChange is a side
 				// effect (usually a parent setState) and updaters must be pure.
 				const base = pendingOffsetRef.current ?? committedOffsetRef.current;
-				requestOffset(clamp(fn(base), 0, maxOffset));
+				requestOffset(clamp(function_(base), 0, maxOffset));
 			} else {
-				setOffset(current => clamp(fn(current), 0, maxOffset));
+				setOffset(current => clamp(function_(current), 0, maxOffset));
 			}
 		},
 		[maxOffset, isControlled, requestOffset],
 	);
 
 	const scrollUp = useCallback(() => {
-		updateOffsetFn(current => current - scrollStep);
-	}, [scrollStep, updateOffsetFn]);
+		updateOffsetFunction(current => current - scrollStep);
+	}, [scrollStep, updateOffsetFunction]);
 
 	const scrollDown = useCallback(() => {
-		updateOffsetFn(current => current + scrollStep);
-	}, [scrollStep, updateOffsetFn]);
+		updateOffsetFunction(current => current + scrollStep);
+	}, [scrollStep, updateOffsetFunction]);
 
 	const scrollTo = useCallback(
 		(target: number) => {
@@ -169,20 +169,20 @@ export function useScrollable({
 	}, [updateOffset, maxOffset]);
 
 	const pageUp = useCallback(() => {
-		updateOffsetFn(current => current - viewportHeight);
-	}, [viewportHeight, updateOffsetFn]);
+		updateOffsetFunction(current => current - viewportHeight);
+	}, [viewportHeight, updateOffsetFunction]);
 
 	const pageDown = useCallback(() => {
-		updateOffsetFn(current => current + viewportHeight);
-	}, [viewportHeight, updateOffsetFn]);
+		updateOffsetFunction(current => current + viewportHeight);
+	}, [viewportHeight, updateOffsetFunction]);
 
 	const halfPageUp = useCallback(() => {
-		updateOffsetFn(current => current - Math.max(1, Math.floor(viewportHeight / 2)));
-	}, [viewportHeight, updateOffsetFn]);
+		updateOffsetFunction(current => current - Math.max(1, Math.floor(viewportHeight / 2)));
+	}, [viewportHeight, updateOffsetFunction]);
 
 	const halfPageDown = useCallback(() => {
-		updateOffsetFn(current => current + Math.max(1, Math.floor(viewportHeight / 2)));
-	}, [viewportHeight, updateOffsetFn]);
+		updateOffsetFunction(current => current + Math.max(1, Math.floor(viewportHeight / 2)));
+	}, [viewportHeight, updateOffsetFunction]);
 
 	const state = useMemo(() => {
 		const canScrollUp = adjustedOffset > 0;

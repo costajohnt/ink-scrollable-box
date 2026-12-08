@@ -110,7 +110,7 @@ describe('useLinkedScroll', () => {
 			instance.stdin.write('\t');
 		});
 
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);

@@ -3,7 +3,7 @@ import {Box, Text} from 'ink';
 import {MeasurableItem} from './measurable-item.js';
 
 type ScrollContentProps = {
-	lines?: string[];
+	lines?: string[] | undefined;
 	childrenArray: ReactNode[];
 	measureChildren: boolean;
 	scrollOffset: number;
@@ -32,11 +32,11 @@ export function ScrollContent({
 	if (measureChildren) {
 		return (
 			<Box flexDirection='column' flexGrow={1} marginTop={-scrollOffset}>
-				{childrenArray.map((child, i) => (
+				{childrenArray.map((child, index) => (
 					<MeasurableItem
-						key={i}
+						key={index}
 						onMeasure={h => {
-							onItemMeasure(i, h);
+							onItemMeasure(index, h);
 						}}
 					>
 						{child}
@@ -49,8 +49,8 @@ export function ScrollContent({
 	const visibleContent = lines
 		? lines
 			.slice(scrollOffset, scrollOffset + effectiveHeight)
-			.map((line, i) => (
-				<Text wrap='truncate-end' key={`line-${scrollOffset + i}`}>{toRow(line)}</Text>
+			.map((line, index) => (
+				<Text wrap='truncate-end' key={`line-${scrollOffset + index}`}>{toRow(line)}</Text>
 			))
 		: childrenArray.slice(scrollOffset, scrollOffset + effectiveHeight);
 
@@ -64,8 +64,8 @@ export function ScrollContent({
 		? (
 			<Box height={0} overflowY='hidden' flexDirection='column' aria-hidden>
 				{lines
-					? lines.slice(overscanAboveStart, scrollOffset).map((line, i) => (
-						<Text wrap='truncate-end' key={`os-above-${overscanAboveStart + i}`}>{toRow(line)}</Text>
+					? lines.slice(overscanAboveStart, scrollOffset).map((line, index) => (
+						<Text wrap='truncate-end' key={`os-above-${overscanAboveStart + index}`}>{toRow(line)}</Text>
 					))
 					: childrenArray.slice(overscanAboveStart, scrollOffset)}
 			</Box>
@@ -76,8 +76,8 @@ export function ScrollContent({
 		? (
 			<Box height={0} overflowY='hidden' flexDirection='column' aria-hidden>
 				{lines
-					? lines.slice(scrollOffset + effectiveHeight, overscanBelowEnd).map((line, i) => (
-						<Text wrap='truncate-end' key={`os-below-${scrollOffset + effectiveHeight + i}`}>{toRow(line)}</Text>
+					? lines.slice(scrollOffset + effectiveHeight, overscanBelowEnd).map((line, index) => (
+						<Text wrap='truncate-end' key={`os-below-${scrollOffset + effectiveHeight + index}`}>{toRow(line)}</Text>
 					))
 					: childrenArray.slice(scrollOffset + effectiveHeight, overscanBelowEnd)}
 			</Box>

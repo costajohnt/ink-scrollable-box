@@ -36,7 +36,7 @@ describe('integration', () => {
 	});
 
 	it('handles large dataset without hanging', async () => {
-		const lines = Array.from({length: 10_000}, (_, i) => `Line ${i}`);
+		const lines = Array.from({length: 10_000}, (_, index) => `Line ${index}`);
 		const start = Date.now();
 		const {lastFrame, stdin, unmount} = render(
 			<ScrollableBox height={20} lines={lines}/>,
