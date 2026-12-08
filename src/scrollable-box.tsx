@@ -341,7 +341,8 @@ export function ScrollableBox(props: ScrollableBoxProps) {
 		scrollbarColor,
 		scrollbarDimColor,
 		trackColor,
-		borderColor = 'blue',
+		// eslint-disable-next-line unicorn/prefer-default-parameters -- a default skips null; JS callers passing null must still get blue
+		borderColor,
 		borderDimColor,
 		enableVimBindings,
 		onFocus,
@@ -467,7 +468,7 @@ export function ScrollableBox(props: ScrollableBoxProps) {
 	const hasOverflow = contentHeight > effectiveHeight;
 	const isShowBar = showScrollbar && hasOverflow;
 	const isOutside = scrollbarPosition === 'outside';
-	const activeBorderColor = isFocused ? borderColor : borderDimColor;
+	const activeBorderColor = isFocused ? (borderColor ?? 'blue') : borderDimColor;
 	const containerLabel = ariaLabel ?? (followOutput ? 'Scrollable log' : 'Scrollable content');
 
 	const scrollbarElement = isShowBar

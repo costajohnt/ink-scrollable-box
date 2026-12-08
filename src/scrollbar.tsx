@@ -95,7 +95,8 @@ export function Scrollbar({
 	viewportHeight,
 	offset,
 	isFocused,
-	scrollbarStyle = 'block',
+	// eslint-disable-next-line unicorn/prefer-default-parameters -- a default skips null; JS callers passing null must still get block
+	scrollbarStyle,
 	thumbCharacter,
 	trackCharacter,
 	thumbColor,
@@ -106,7 +107,7 @@ export function Scrollbar({
 		return null;
 	}
 
-	const style = scrollbarStyles[scrollbarStyle];
+	const style = scrollbarStyles[scrollbarStyle ?? 'block'];
 	const thumb = thumbCharacter ?? style.thumb;
 	const track = trackCharacter ?? style.track;
 	const renderOptions: RenderOptions = {
@@ -122,13 +123,13 @@ export function Scrollbar({
 	};
 
 	// Use half-line precision only for block style without custom thumbCharacter
-	const isUseHalfLine = scrollbarStyle === 'block' && thumbCharacter === undefined;
+	const isUseHalfLine = (scrollbarStyle ?? 'block') === 'block' && thumbCharacter === undefined;
 
 	const lines = isUseHalfLine
 		? renderHalfLineScrollbar(renderOptions)
 		: renderIntegerScrollbar(renderOptions);
 
-	const isNeedsGap = scrollbarStyle !== 'block';
+	const isNeedsGap = (scrollbarStyle ?? 'block') !== 'block';
 
 	return (
 		<Box flexDirection='column' flexShrink={0} width={1} marginLeft={isNeedsGap ? 1 : 0} aria-hidden>
