@@ -283,7 +283,7 @@ describe('Scrollbar', () => {
 	});
 
 	it('scrollbarStyle prop works on ScrollableBox', () => {
-		const lines = Array.from({length: 20}, (_, i) => `Line ${i}`);
+		const lines = Array.from({length: 20}, (_, index) => `Line ${index}`);
 		const {lastFrame, unmount} = render(
 			<ScrollableBox height={5} scrollbarStyle="dots" lines={lines} />,
 		);
@@ -312,5 +312,19 @@ describe('Scrollbar', () => {
 		expect(frame).not.toContain('▄');
 		expect(frame).toContain('X');
 		unmount();
+	});
+
+	it('treats a null scrollbarStyle from JS callers like the default block style', () => {
+		const props = {
+			contentHeight: 20,
+			viewportHeight: 5,
+			offset: 0,
+			isFocused: false,
+		};
+		const expected = render(<Scrollbar {...props} />);
+		const actual = render(<Scrollbar {...props} scrollbarStyle={null as never} />);
+		expect(actual.lastFrame()).toBe(expected.lastFrame());
+		expected.unmount();
+		actual.unmount();
 	});
 });

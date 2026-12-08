@@ -217,35 +217,35 @@ describe('ScrollableBox — children mode', () => {
 describe('ScrollableBox — prop validation', () => {
 	// Call the component function directly: validation throws before any hook
 	// runs, so no renderer is needed to observe it.
-	const renderFn = ScrollableBox as unknown as (...args: unknown[]) => unknown;
+	const renderFunction = ScrollableBox as unknown as (...arguments_: unknown[]) => unknown;
 
 	it('throws when both lines and children are provided', () => {
 		expect(() => {
-			renderFn({height: 5, lines: ['test'], children: <Text>child</Text>}, null);
+			renderFunction({height: 5, lines: ['test'], children: <Text>child</Text>}, null);
 		}).toThrow('Provide either `lines` or `children`, not both');
 	});
 
 	it('throws for height <= 0', () => {
 		expect(() => {
-			renderFn({height: 0, lines: []}, null);
+			renderFunction({height: 0, lines: []}, null);
 		}).toThrow('`height` must be a positive integer');
 	});
 
 	it('throws for non-integer height (5.5)', () => {
 		expect(() => {
-			renderFn({height: 5.5, lines: []}, null);
+			renderFunction({height: 5.5, lines: []}, null);
 		}).toThrow('`height` must be a positive integer');
 	});
 
 	it('throws for negative height (-1)', () => {
 		expect(() => {
-			renderFn({height: -1, lines: []}, null);
+			renderFunction({height: -1, lines: []}, null);
 		}).toThrow('`height` must be a positive integer');
 	});
 
 	it('throws for non-array lines', () => {
 		expect(() => {
-			renderFn({height: 5, lines: 'not an array'}, null);
+			renderFunction({height: 5, lines: 'not an array'}, null);
 		}).toThrow('must be an array');
 	});
 });
@@ -409,27 +409,27 @@ describe('ScrollableBox — onScroll callback', () => {
 
 describe('ScrollableBox — onFocus / onBlur callbacks', () => {
 	it('fires onFocus when component receives Tab focus', async () => {
-		const onFocusFn = vi.fn();
+		const onFocusFunction = vi.fn();
 		const lines = makeLines(20);
 		const instance = render(
-			<ScrollableBox height={5} lines={lines} onFocus={onFocusFn} />,
+			<ScrollableBox height={5} lines={lines} onFocus={onFocusFunction} />,
 		);
 
-		expect(onFocusFn).not.toHaveBeenCalled();
+		expect(onFocusFunction).not.toHaveBeenCalled();
 		await focus(instance.stdin);
-		expect(onFocusFn).toHaveBeenCalledTimes(1);
+		expect(onFocusFunction).toHaveBeenCalledTimes(1);
 		instance.unmount();
 	});
 
 	it('fires onBlur when Tab moves focus away', async () => {
-		const onBlurFn = vi.fn();
+		const onBlurFunction = vi.fn();
 		const lines = makeLines(20);
 		// Render two focusable items so Tab can move focus away
 		let instance!: ReturnType<typeof render>;
 		await React.act(async () => {
 			instance = render(
 				<>
-					<ScrollableBox height={5} lines={lines} onBlur={onBlurFn} id='first' />
+					<ScrollableBox height={5} lines={lines} onBlur={onBlurFunction} id='first' />
 					<ScrollableBox height={5} lines={lines} id='second' />
 				</>,
 			);
@@ -440,14 +440,14 @@ describe('ScrollableBox — onFocus / onBlur callbacks', () => {
 			instance.stdin.write('\t');
 		});
 
-		expect(onBlurFn).not.toHaveBeenCalled();
+		expect(onBlurFunction).not.toHaveBeenCalled();
 
 		// Tab to second component — first loses focus
 		await React.act(async () => {
 			instance.stdin.write('\t');
 		});
 
-		expect(onBlurFn).toHaveBeenCalledTimes(1);
+		expect(onBlurFunction).toHaveBeenCalledTimes(1);
 		instance.unmount();
 	});
 });
@@ -869,7 +869,7 @@ describe('ScrollableBox — overscan', () => {
 		);
 		await focus(instance.stdin);
 		// Scroll down 5 times
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop
 			await write(instance.stdin, arrowDown);
 		}
@@ -1394,7 +1394,7 @@ describe('ScrollableBox — ref API — per-item tracking', () => {
 				<RefTest
 					lines={lines}
 					action={ref => {
-						capturedHeights = lines.map((_, i) => ref.getItemHeight(i));
+						capturedHeights = lines.map((_, index) => ref.getItemHeight(index));
 						outOfRange = ref.getItemHeight(10);
 					}}
 				/>,
@@ -1523,7 +1523,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 
 		onReachEnd.mockClear();
 
-		for (let i = 0; i < 12; i++) {
+		for (let index = 0; index < 12; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1568,7 +1568,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		onReachEnd.mockClear();
 
 		// Scroll down only 2 lines — should be at offset 2, far from bottom (maxOffset=15, threshold=3)
-		for (let i = 0; i < 2; i++) {
+		for (let index = 0; index < 2; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1613,7 +1613,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 			instance.stdin.write('\t');
 		});
 
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1623,7 +1623,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		onReachStart.mockClear();
 
 		// Now scroll back to top — onReachStart should fire when offset <= threshold
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -1669,7 +1669,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		// Zone is offset >= maxOffset - threshold = 12. Scroll all the way to the
 		// bottom (offset 15). The callback must fire exactly ONCE — on entering
 		// the zone at offset 12 — not on every tick from 12..15.
-		for (let i = 0; i < 15; i++) {
+		for (let index = 0; index < 15; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1679,7 +1679,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		expect(onReachEnd).toHaveBeenCalledTimes(1);
 
 		// Leave the zone (scroll back above offset 12) to re-arm the latch.
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -1687,7 +1687,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		}
 
 		// Re-enter the zone — the callback fires a second time.
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1733,7 +1733,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 
 		// maxOffset = 15, threshold = 10, so onReachEnd fires when offset >= 5
 		// Scroll down 5 times to reach offset 5
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1775,7 +1775,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		});
 
 		// Leave the top zone (scroll to the bottom) so the latch is re-armed.
-		for (let i = 0; i < 15; i++) {
+		for (let index = 0; index < 15; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1786,7 +1786,7 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 
 		// Scroll back to the top: fires exactly once on entering the zone
 		// (offset <= 3), not on every tick from 3..0.
-		for (let i = 0; i < 15; i++) {
+		for (let index = 0; index < 15; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -1796,14 +1796,14 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		expect(onReachStart).toHaveBeenCalledTimes(1);
 
 		// Leave the zone again then re-enter — the callback fires a second time.
-		for (let i = 0; i < 6; i++) {
+		for (let index = 0; index < 6; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
 			});
 		}
 
-		for (let i = 0; i < 6; i++) {
+		for (let index = 0; index < 6; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -1843,14 +1843,14 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		});
 
 		// Leave the zone (offset 15 -> 10), then re-enter (10 -> 15): one real fire.
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
 			});
 		}
 
-		for (let i = 0; i < 5; i++) {
+		for (let index = 0; index < 5; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
@@ -1890,14 +1890,14 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 		});
 
 		// Leave the zone (offset 2 -> 10), then re-enter (10 -> 2): one real fire.
-		for (let i = 0; i < 8; i++) {
+		for (let index = 0; index < 8; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
 			});
 		}
 
-		for (let i = 0; i < 8; i++) {
+		for (let index = 0; index < 8; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -1946,14 +1946,14 @@ describe('ScrollableBox — onReachEnd / onReachStart', () => {
 			instance.stdin.write('\t');
 		});
 
-		for (let i = 0; i < 8; i++) {
+		for (let index = 0; index < 8; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write(arrowDown);
 			});
 		}
 
-		for (let i = 0; i < 8; i++) {
+		for (let index = 0; index < 8; index++) {
 			// eslint-disable-next-line no-await-in-loop, @typescript-eslint/no-loop-func
 			await React.act(async () => {
 				instance.stdin.write('\u{1B}[A'); // arrow up
@@ -2199,35 +2199,35 @@ describe('ScrollableBox — scrollbarPosition', () => {
 });
 
 describe('ScrollableBox — prop validation: overscan and reachThreshold', () => {
-	const renderFn = ScrollableBox as unknown as (...args: unknown[]) => unknown;
+	const renderFunction = ScrollableBox as unknown as (...arguments_: unknown[]) => unknown;
 
 	it('throws for negative overscan', () => {
 		expect(() => {
-			renderFn({height: 5, lines: [], overscan: -1}, null);
+			renderFunction({height: 5, lines: [], overscan: -1}, null);
 		}).toThrow('`overscan` must be a non-negative integer');
 	});
 
 	it('throws for non-integer overscan (1.5)', () => {
 		expect(() => {
-			renderFn({height: 5, lines: [], overscan: 1.5}, null);
+			renderFunction({height: 5, lines: [], overscan: 1.5}, null);
 		}).toThrow('`overscan` must be a non-negative integer');
 	});
 
 	it('throws for negative reachThreshold', () => {
 		expect(() => {
-			renderFn({height: 5, lines: [], reachThreshold: -1}, null);
+			renderFunction({height: 5, lines: [], reachThreshold: -1}, null);
 		}).toThrow('`reachThreshold` must be a non-negative number');
 	});
 
 	it('throws for negative initialOffset', () => {
 		expect(() => {
-			renderFn({height: 5, lines: [], initialOffset: -1}, null);
+			renderFunction({height: 5, lines: [], initialOffset: -1}, null);
 		}).toThrow('`initialOffset` must be a non-negative finite number');
 	});
 
 	it('throws for non-finite initialOffset', () => {
 		expect(() => {
-			renderFn({height: 5, lines: [], initialOffset: Infinity}, null);
+			renderFunction({height: 5, lines: [], initialOffset: Infinity}, null);
 		}).toThrow('`initialOffset` must be a non-negative finite number');
 	});
 });
@@ -2255,8 +2255,8 @@ describe('ScrollableBox — scrollToIndex with measureChildren', () => {
 		}, [action]);
 		return (
 			<ScrollableBox ref={ref} height={5} measureChildren showScrollbar={false} showIndicators={false}>
-				{Array.from({length: itemCount}, (_, i) => (
-					<Text key={i}>{`MC Item ${i + 1}`}</Text>
+				{Array.from({length: itemCount}, (_, index) => (
+					<Text key={index}>{`MC Item ${index + 1}`}</Text>
 				))}
 			</ScrollableBox>
 		);
@@ -2335,8 +2335,8 @@ describe('ScrollableBox — scrollToIndex with measureChildren', () => {
 					showScrollbar={false}
 					showIndicators={false}
 				>
-					{Array.from({length: 20}, (_, i) => (
-						<Text key={i}>{`Auto Item ${i + 1}`}</Text>
+					{Array.from({length: 20}, (_, index) => (
+						<Text key={index}>{`Auto Item ${index + 1}`}</Text>
 					))}
 				</ScrollableBox>
 			);
@@ -2380,8 +2380,8 @@ describe('ScrollableBox — scrollToIndex with measureChildren', () => {
 					showScrollbar={false}
 					showIndicators={false}
 				>
-					{Array.from({length: 20}, (_, i) => (
-						<Text key={i}>{`AboveItem ${i + 1}`}</Text>
+					{Array.from({length: 20}, (_, index) => (
+						<Text key={index}>{`AboveItem ${index + 1}`}</Text>
 					))}
 				</ScrollableBox>
 			);
@@ -2466,11 +2466,11 @@ describe('ScrollableBox — scrollToIndex with measureChildren', () => {
 
 describe('ScrollableBox — heightsRef trimming on child removal', () => {
 	it('removes children without crash and heightsRef is trimmed', async () => {
-		const items8 = Array.from({length: 8}, (_, i) => (
-			<Text key={i}>{`DynItem ${i + 1}`}</Text>
+		const items8 = Array.from({length: 8}, (_, index) => (
+			<Text key={index}>{`DynItem ${index + 1}`}</Text>
 		));
-		const items4 = Array.from({length: 4}, (_, i) => (
-			<Text key={i}>{`DynItem ${i + 1}`}</Text>
+		const items4 = Array.from({length: 4}, (_, index) => (
+			<Text key={index}>{`DynItem ${index + 1}`}</Text>
 		));
 
 		let instance!: ReturnType<typeof render>;

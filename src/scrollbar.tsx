@@ -16,9 +16,9 @@ type RenderOptions = {
 	thumb: string;
 	track: string;
 	isFocused: boolean;
-	thumbColor?: string;
-	thumbDimColor?: string;
-	trackColor?: string;
+	thumbColor?: string | undefined;
+	thumbDimColor?: string | undefined;
+	trackColor?: string | undefined;
 };
 
 function resolveColor(isThumb: boolean, options: RenderOptions): string | undefined {
@@ -40,9 +40,9 @@ function renderHalfLineScrollbar(options: RenderOptions): ReactNode[] {
 		: Math.round((offset / halfMaxScrollOffset) * halfMaxThumbOffset);
 
 	const lines: ReactNode[] = [];
-	for (let i = 0; i < viewportHeight; i++) {
-		const cellTop = i * 2;
-		const cellBottom = (i * 2) + 1;
+	for (let index = 0; index < viewportHeight; index++) {
+		const cellTop = index * 2;
+		const cellBottom = (index * 2) + 1;
 
 		const isTopInThumb = cellTop >= halfThumbOffset && cellTop < halfThumbOffset + halfThumbHeight;
 		const isBottomInThumb = cellBottom >= halfThumbOffset && cellBottom < halfThumbOffset + halfThumbHeight;
@@ -60,7 +60,7 @@ function renderHalfLineScrollbar(options: RenderOptions): ReactNode[] {
 
 		const isThumbCell = isTopInThumb || isBottomInThumb;
 		const color = resolveColor(isThumbCell, options);
-		lines.push(<Text key={i} color={color}>{character}</Text>);
+		lines.push(<Text key={index} {...(color === undefined ? {} : {color})}>{character}</Text>);
 	}
 
 	return lines;
@@ -80,11 +80,11 @@ function renderIntegerScrollbar(options: RenderOptions): ReactNode[] {
 			: Math.round((offset / maxScrollOffset) * maxThumbOffset);
 
 	const lines: ReactNode[] = [];
-	for (let i = 0; i < viewportHeight; i++) {
-		const isThumb = i >= thumbOffset && i < thumbOffset + thumbHeight;
+	for (let index = 0; index < viewportHeight; index++) {
+		const isThumb = index >= thumbOffset && index < thumbOffset + thumbHeight;
 		const character = isThumb ? thumb : track;
 		const color = resolveColor(isThumb, options);
-		lines.push(<Text key={i} color={color}>{character}</Text>);
+		lines.push(<Text key={index} {...(color === undefined ? {} : {color})}>{character}</Text>);
 	}
 
 	return lines;
@@ -95,6 +95,7 @@ export function Scrollbar({
 	viewportHeight,
 	offset,
 	isFocused,
+	// eslint-disable-next-line unicorn/prefer-default-parameters -- a default skips null; JS callers passing null must still get block
 	scrollbarStyle,
 	thumbCharacter,
 	trackCharacter,

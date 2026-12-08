@@ -17,11 +17,11 @@ import type {ScrollableBoxProps, ScrollableBoxRef, UseScrollableResult} from './
 
 type ValidatePropsInput = {
 	height: number;
-	lines?: string[];
+	lines?: string[] | undefined;
 	children?: React.ReactNode;
 	overscan?: number;
-	reachThreshold?: number;
-	initialOffset?: number;
+	reachThreshold?: number | undefined;
+	initialOffset?: number | undefined;
 };
 
 function validateProps({height, lines, children, overscan, reachThreshold, initialOffset}: ValidatePropsInput) {
@@ -202,8 +202,8 @@ function buildRefHandle(context: RefHandleContext): ScrollableBoxRef {
 			}
 
 			let top = 0;
-			for (let i = 0; i < index; i++) {
-				top += measureChildren ? (heights[i] ?? 1) : 1;
+			for (let index_ = 0; index_ < index; index_++) {
+				top += measureChildren ? (heights[index_] ?? 1) : 1;
 			}
 
 			const height = measureChildren ? (heights[index] ?? 1) : 1;
@@ -263,8 +263,8 @@ function areAllChildrenMeasured(heights: number[], count: number): boolean {
 		return false;
 	}
 
-	for (let i = 0; i < count; i++) {
-		if (typeof heights[i] !== 'number') {
+	for (let index = 0; index < count; index++) {
+		if (typeof heights[index] !== 'number') {
 			return false;
 		}
 	}
@@ -341,6 +341,7 @@ export function ScrollableBox(props: ScrollableBoxProps) {
 		scrollbarColor,
 		scrollbarDimColor,
 		trackColor,
+		// eslint-disable-next-line unicorn/prefer-default-parameters -- a default skips null; JS callers passing null must still get blue
 		borderColor,
 		borderDimColor,
 		enableVimBindings,

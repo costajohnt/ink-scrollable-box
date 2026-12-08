@@ -96,15 +96,15 @@ export type UseScrollableOptions = {
    (async data, measured children), so it cannot pin to a not-yet-known
    bottom. For tailing growing content, use `followOutput` instead.
    */
-	initialOffset?: number;
+	initialOffset?: number | undefined;
 	/**
   External controlled offset. When provided, overrides internal state.
   */
-	controlledOffset?: number;
+	controlledOffset?: number | undefined;
 	/**
   Called when the internal offset would change (for controlled mode)
   */
-	onOffsetChange?: (offset: number) => void;
+	onOffsetChange?: ((offset: number) => void) | undefined;
 };
 
 export type UseScrollableResult = ScrollState & ScrollActions;
@@ -117,12 +117,12 @@ export type ScrollbarProps = {
 	/**
   Scrollbar visual style. Default: 'block'.
   */
-	scrollbarStyle?: 'block' | 'line' | 'thick' | 'dots';
-	thumbCharacter?: string;
-	trackCharacter?: string;
-	thumbColor?: string;
-	thumbDimColor?: string;
-	trackColor?: string;
+	scrollbarStyle?: 'block' | 'line' | 'thick' | 'dots' | undefined;
+	thumbCharacter?: string | undefined;
+	trackCharacter?: string | undefined;
+	thumbColor?: string | undefined;
+	thumbDimColor?: string | undefined;
+	trackColor?: string | undefined;
 };
 
 export type ScrollableBoxRef = {

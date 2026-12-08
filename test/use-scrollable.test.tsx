@@ -556,7 +556,7 @@ describe('useScrollable', () => {
 			);
 
 			React.act(() => {
-				for (let i = 0; i < 100; i++) {
+				for (let index = 0; index < 100; index++) {
 					scrollRef.current!.scrollDown();
 				}
 			});

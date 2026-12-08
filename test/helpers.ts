@@ -35,7 +35,7 @@ export async function focus(stdin: ReturnType<typeof render>['stdin']): Promise<
 }
 
 export function makeLines(n: number, prefix = 'Line'): string[] {
-	return Array.from({length: n}, (_, i) => `${prefix} ${i + 1}`);
+	return Array.from({length: n}, (_, index) => `${prefix} ${index + 1}`);
 }
 
 // SGR (color/style) escape sequences, e.g. ESC[2m ... ESC[22m.
